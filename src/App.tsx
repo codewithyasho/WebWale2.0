@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { ChatbotWidget } from '@/components/ChatbotWidget';
 import { CtaSection, Footer } from '@/components/CtaAndFooter';
+import { FaqSection } from '@/components/FaqSection';
 import { Hero } from '@/components/Hero';
 import { LegalPage } from '@/components/LegalPage';
 import { MetricsBar } from '@/components/MetricsBar';
@@ -14,6 +15,30 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { WorkSection } from '@/components/WorkSection';
 
 type RouteView = 'home' | 'terms' | 'privacy' | 'refund';
+
+const ROUTE_META: Record<RouteView, { title: string; description: string; canonical: string }> = {
+  home: {
+    title: 'WebWale | Best Web Design & Development Agency in Pune & PCMC',
+    description:
+      'WebWale is a top-rated web design and website development agency in Pune, PCMC, and Pimpri-Chinchwad. Custom websites, React web apps, e-commerce, mobile apps, and #1 Google SEO starting at ₹4,999.',
+    canonical: 'https://webwale.web.app/',
+  },
+  terms: {
+    title: 'Terms & Conditions - WebWale (Pune & PCMC)',
+    description: 'Terms and conditions for WebWale web design, app development, and SEO services.',
+    canonical: 'https://webwale.web.app/terms.html',
+  },
+  privacy: {
+    title: 'Privacy & Policy - WebWale (Pune & PCMC)',
+    description: 'Privacy policy for WebWale explaining how we collect, use, and protect client data.',
+    canonical: 'https://webwale.web.app/privacy.html',
+  },
+  refund: {
+    title: 'Refund Policy - WebWale (Pune & PCMC)',
+    description: 'Refund policy for WebWale web and app development projects.',
+    canonical: 'https://webwale.web.app/refund.html',
+  },
+};
 
 function resolveRoute(pathname: string): RouteView {
   if (pathname.includes('terms')) return 'terms';
@@ -30,6 +55,15 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  useEffect(() => {
+    const meta = ROUTE_META[route];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
+  }, [route]);
 
   const navigateLegal = (slug: 'terms' | 'privacy' | 'refund') => {
     window.history.pushState({}, '', `/${slug}.html`);
@@ -59,6 +93,7 @@ export function App() {
             <PackagesSection />
             <ProcessSection />
             <TestimonialsSection />
+            <FaqSection />
             <CtaSection />
           </main>
         ) : (

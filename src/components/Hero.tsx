@@ -75,7 +75,7 @@ export function Hero() {
                 Taking Projects
               </LiveDot>
               <span className="hidden text-muted-foreground sm:inline">·</span>
-              <span className="font-mono tracking-wide">Pune Web &amp; App Studio</span>
+              <span className="font-mono tracking-wide">Pune &amp; PCMC Web Studio</span>
             </span>
           </AnimatedBadge>
 

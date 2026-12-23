@@ -117,8 +117,8 @@ export function Footer({ onNavigateLegal, onNavigateHome, isLegalPage = false }:
               <img src="/images/logo.PNG" alt="WebWale logo" className="h-8 w-auto object-contain" />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              A boutique studio in Pune blending strategy, design systems, and full-stack
-              engineering for modern brands.
+              Web design, full-stack development, mobile apps, and SEO studio serving Pune, PCMC
+              (Pimpri-Chinchwad), and modern brands across India.
             </p>
           </div>
 
@@ -280,7 +280,7 @@ export function Footer({ onNavigateLegal, onNavigateHome, isLegalPage = false }:
               ⚡ Built for Speed &amp; SEO
             </span>
             <span className="border border-border/35 bg-background px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase shadow-tactile-sm dark:border-orange-50/15">
-              Pune, India
+              Pune &amp; PCMC, India
             </span>
           </div>
         </div>
