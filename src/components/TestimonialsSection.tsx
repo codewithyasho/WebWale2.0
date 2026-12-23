@@ -46,7 +46,7 @@ export function TestimonialsSection() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border bg-card px-3.5 py-1.5 shadow-tactile-sm dark:border-orange-50/15">
               <LiveDot tone="success" className="font-mono text-[10px] tracking-widest uppercase">
-                12 Client Reviews
+                {TESTIMONIALS.length} Client Reviews
               </LiveDot>
             </span>
 

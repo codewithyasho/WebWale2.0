@@ -145,7 +145,7 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const METRICS = [
-  { value: '13+', label: 'Live Websites & Apps Shipped', accent: 'brand' as const },
+  { value: '12+', label: 'Live Websites & Apps Shipped', accent: 'brand' as const },
   { value: '#1', label: 'Google Rankings Across Client Niches', accent: 'butter' as const },
   { value: '150%', label: 'Peak Client Engagement Lift', accent: 'brand' as const },
   { value: '1–3 Wks', label: 'Focused Sprint Delivery', accent: 'butter' as const },
@@ -163,18 +163,6 @@ export const PROJECTS: ProjectItem[] = [
     category: 'web',
     metric: 'Ranked #1 on Google',
     description: 'Professional branding, logo design, and premium packaging solutions in Jalgaon.',
-  },
-  {
-    id: 'propeers',
-    title: 'Propeers LMS',
-    domain: 'propeers.in',
-    url: 'https://www.propeers.in/',
-    image: '/images/propeers.png',
-    alt: 'Propeers website preview',
-    badge: 'EDTECH LMS',
-    category: 'saas',
-    metric: 'Full-Stack Platform',
-    description: 'Intuitive learning management system engineered for educational institutions and students.',
   },
   {
     id: 'theseventhsip',
@@ -445,14 +433,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Yashodeep Hundiwale',
     role: 'AI Engineer',
     tag: 'PERSONAL BRAND',
-  },
-  {
-    id: 'sahil',
-    quote:
-      'The LMS they built for us is intuitive and easy to manage. Our students love the clean design and smooth experience.',
-    name: 'Sahil Kumar',
-    role: 'Student @ Propeers',
-    tag: 'LMS PLATFORM',
   },
   {
     id: 'easytech',
