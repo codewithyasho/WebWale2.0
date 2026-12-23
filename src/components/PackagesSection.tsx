@@ -28,7 +28,7 @@ export function PackagesSection() {
       const target = selectedPkg === 'App Development' ? CONTACT.whatsappAppDev : CONTACT.whatsappPrimary;
       window.open(`${target}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
     } else {
-      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`WebWale Project Brief (${selectedPkg})`)}&body=${encodeURIComponent(lines)}`;
+      window.location.href = `mailto:${CONTACT.email}?cc=${encodeURIComponent(CONTACT.alternateEmail)}&subject=${encodeURIComponent(`WebWale Project Brief (${selectedPkg})`)}&body=${encodeURIComponent(lines)}`;
     }
   };
 

@@ -73,7 +73,8 @@ export function CtaSection() {
 
         <p className="mt-7 font-mono text-xs text-neutral-400">
           Direct studio desk: <span className="text-butter">{CONTACT.whatsappPrimaryDisplay}</span> ·{' '}
-          <span className="text-butter">{CONTACT.email}</span>
+          <span className="text-butter">{CONTACT.email}</span> ·{' '}
+          <span className="text-butter">{CONTACT.alternateEmail}</span>
         </p>
       </div>
     </section>
@@ -172,6 +173,22 @@ export function Footer({ onNavigateLegal, onNavigateHome, isLegalPage = false }:
                 <div className="min-w-0">
                   <div className="font-mono text-[10px] uppercase opacity-75">Email</div>
                   <div className="font-mono text-[11px] font-semibold break-all">{CONTACT.email}</div>
+                </div>
+              </a>
+
+              <a
+                href={`mailto:${CONTACT.alternateEmail}`}
+                onClick={() => playSoftClick()}
+                className="flex items-center gap-3 border-[1.5px] border-border bg-background p-2.5 shadow-tactile-sm transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:bg-butter hover:text-[#141518] dark:border-orange-50/15 dark:hover:text-[#141518]"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center bg-obsidian text-white">
+                  <Mail className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase opacity-75">Alternate Email</div>
+                  <div className="font-mono text-[11px] font-semibold break-all">
+                    {CONTACT.alternateEmail}
+                  </div>
                 </div>
               </a>
             </div>

@@ -65,6 +65,7 @@ export const CONTACT = {
   whatsappAppDev: 'https://wa.me/917020955956',
   whatsappAppDevDisplay: '+91 70209 55956',
   email: 'webwalesolutions@gmail.com',
+  alternateEmail: 'yashodeephundiwale@gmail.com',
 };
 
 export const HERO_ROTATING_WORDS = [
@@ -666,6 +667,7 @@ export const LEGAL_DOCS: Record<'terms' | 'privacy' | 'refund', LegalDoc> = {
         title: 'Contact',
         bullets: [
           'Email: webwalesolutions@gmail.com',
+          'Alternate Email: yashodeephundiwale@gmail.com',
           'WhatsApp: +91 86050 60204',
         ],
       },
