@@ -9,17 +9,11 @@ export function ProcessSection() {
   return (
     <section id="process" className="border-b-[1.5px] border-border/30 py-14 sm:py-24 dark:border-orange-50/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="masterji-label text-brand">04 // How We Work</span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              No drama. Just clean delivery.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            From kickoff token to production domain or Play Store release, you see real progress at
-            every milestone.
-          </p>
+        <div className="mb-12">
+          <span className="masterji-label text-brand">04 // How We Work</span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            No drama. Just clean delivery.
+          </h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">

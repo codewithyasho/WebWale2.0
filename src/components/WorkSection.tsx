@@ -38,10 +38,6 @@ export function WorkSection() {
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Selected work that moves the needle
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Every project blends information architecture, clean component craft, and technical
-              SEO. We turn businesses into recognizable online brands.
-            </p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-brand" /> Strategy &amp; architecture

@@ -28,17 +28,11 @@ export function ServicesSection() {
   return (
     <section id="services" className="border-b-[1.5px] border-border/30 py-14 sm:py-24 dark:border-orange-50/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="masterji-label text-brand">01 // Capabilities</span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Agency services built for modern brands
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            We help founders, creators, and growing businesses scale online with cohesive design,
-            engineered performance, and search visibility.
-          </p>
+        <div className="mb-12">
+          <span className="masterji-label text-brand">01 // Capabilities</span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Agency services built for modern brands
+          </h2>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -35,17 +35,11 @@ export function PackagesSection() {
   return (
     <section id="packages" className="border-b-[1.5px] border-border/30 py-14 sm:py-24 dark:border-orange-50/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="masterji-label text-brand">03 // Transparent Pricing</span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Packages built to launch fast
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Pick the tier that fits your stage. Kickoff begins with a small token amount applied
-            directly toward your final build.
-          </p>
+        <div className="mb-12">
+          <span className="masterji-label text-brand">03 // Transparent Pricing</span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Packages built to launch fast
+          </h2>
         </div>
 
         {/* 3 Pricing Cards */}
