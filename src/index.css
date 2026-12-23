@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Montserrat Variable', ui-sans-serif, sans-serif;
+  --font-onest: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-chai-spin: chai-spin 4s linear infinite;
+  --animate-chai-pop: chai-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-chai-fade: chai-fade 0.15s ease;
+  --animate-marquee: marquee-scroll 34s linear infinite;
+  --animate-review-marquee: marquee-scroll 48s linear infinite;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-highlight: var(--highlight);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-soft: var(--obsidian-soft);
+  --color-butter: var(--butter);
+  --color-card-edge: var(--card-edge);
+  --color-card-edge-hover: var(--card-edge-hover);
+  --color-card-fill: var(--card-fill);
+
+  @keyframes chai-spin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes chai-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes chai-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Light mode: Warm Studio Paper + Deep Obsidian Ink + Masterji Signal Orange */
+  --background: #f6f3ed;
+  --foreground: #141518;
+  --card: #fcfaf6;
+  --card-foreground: #141518;
+  --popover: #fcfaf6;
+  --popover-foreground: #141518;
+  --primary: #141518;
+  --primary-foreground: #fcfaf6;
+  --secondary: #ede8df;
+  --secondary-foreground: #141518;
+  --muted: #ebe5db;
+  --muted-foreground: #555961;
+  --accent: #f6ebd1;
+  --accent-foreground: #141518;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #181a1f;
+  --input: #cfc8bc;
+  --ring: #e34c02;
+  --brand: #e34c02;
+  --brand-soft: #fff1e8;
+  --highlight: #9a4508;
+  --obsidian: #121418;
+  --obsidian-soft: #1b1e24;
+  --butter: #f6ebc6;
+  --card-edge: rgb(20 21 24 / 0.16);
+  --card-edge-hover: rgb(227 76 2 / 0.55);
+  --card-fill: rgb(252 250 246 / 0.88);
+  --dot-color: #d6cfc3;
+  --brutal-shadow-color: #141518;
+}
+
+.dark {
+  /* Dark mode: ChaiCode Near-Black Obsidian + Hairline Warmth + Highlight Cream */
+  --background: #0a0a0c;
+  --foreground: #f6f5f2;
+  --card: #121317;
+  --card-foreground: #f6f5f2;
+  --popover: #15171c;
+  --popover-foreground: #f6f5f2;
+  --primary: #f2f1ed;
+  --primary-foreground: #121317;
+  --secondary: #1b1d23;
+  --secondary-foreground: #f6f5f2;
+  --muted: #181a20;
+  --muted-foreground: #a1a6b0;
+  --accent: #221b15;
+  --accent-foreground: #ffedd5;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 247 237 / 0.13);
+  --input: rgb(255 247 237 / 0.18);
+  --ring: #f97316;
+  --brand: #f97316;
+  --brand-soft: rgb(249 115 22 / 0.14);
+  --highlight: #ffedd5;
+  --obsidian: #07080a;
+  --obsidian-soft: #13151a;
+  --butter: #fde68a;
+  --card-edge: rgb(255 247 237 / 0.14);
+  --card-edge-hover: rgb(255 247 237 / 0.32);
+  --card-fill: rgb(18 19 23 / 0.72);
+  --dot-color: rgb(255 247 237 / 0.08);
+  --brutal-shadow-color: rgb(249 115 22 / 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-manrope antialiased selection:bg-brand/20 selection:text-foreground;
+    background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+    background-size: 24px 24px;
+    overflow-x: clip;
+  }
+}
+
+/* ChaiUI signature utilities */
+@utility highlight {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--highlight);
+}
+
+@utility card-chai {
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid var(--card-edge);
+  background: var(--card-fill);
+  backdrop-filter: blur(6px);
+  transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+
+@utility btn-asym {
+  border-radius: 0 var(--radius) 0 var(--radius);
+}
+
+@utility btn-asym-mirror {
+  border-radius: var(--radius) 0 var(--radius) 0;
+}
+
+/* Neuromind + Masterji hybrid utilities */
+@utility shadow-tactile {
+  box-shadow: 3px 3px 0 var(--brutal-shadow-color);
+}
+
+@utility shadow-tactile-sm {
+  box-shadow: 2px 2px 0 var(--brutal-shadow-color);
+}
+
+@utility shadow-tactile-lg {
+  box-shadow: 5px 5px 0 var(--brutal-shadow-color);
+}
+
+@utility masterji-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility masterji-input {
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--input);
+  border-radius: 0;
+  padding: 0.25rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 180ms ease;
+  outline: none;
+  &:focus {
+    border-bottom-color: var(--brand);
+  }
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}

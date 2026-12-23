@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebWale - Web Design and Development Agency</title>
+  <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="WebWale is a premium web design and development agency in Pune helping brands, creators, startups, and businesses grow online with modern websites, SEO, branding, and digital solutions." />
+  <meta name="keywords"
+    content="web design, web development, website development, digital agency, web design agency pune, web development agency pune, website developer pune, seo agency pune, branding agency pune, portfolio website developer, business website development, ecommerce website developer, modern website design, responsive website developer, custom website development, personal portfolio website, actor portfolio website, creative digital agency, ui ux design agency, website redesign services, landing page developer, seo optimized websites, google ranking expert, freelance web developer pune, premium website agency, fast website development, webwale agency" />
+  <link rel="canonical" href="https://webwale.web.app/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="WebWale - Web Design and Development Agency" />
+  <meta property="og:description"
+    content="WebWale is a web design and development agency in Pune that creates fast, polished websites that turn visitors into clients." />
+  <meta property="og:url" content="https://webwale.web.app/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "WebWale",
+      "url": "https://webwale.web.app/",
+      "description": "WebWale is a web design and development agency in Pune that creates fast, polished websites that turn visitors into clients."
+    }
+  </script>
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('webwale-theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Cloudflare Web Analytics (active on production domain) -->
+  <script>
+    if (location.hostname === 'webwale.web.app') {
+      var cf = document.createElement('script');
+      cf.defer = true;
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', '{"token": "6c972882f7974a1fbb2fb835b5370a06"}');
+      document.head.appendChild(cf);
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
