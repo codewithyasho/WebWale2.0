@@ -1,15 +1,18 @@
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
+import { Button } from '@/components/ui/button';
 import { PROJECTS, type ProjectCategory } from '@/data/webwale';
 import { playSoftClick } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 
 type FilterTab = 'all' | ProjectCategory;
 
+const INITIAL_VISIBLE = 6;
+
 const TABS: { id: FilterTab; label: string }[] = [
-  { id: 'all', label: 'All Builds (13)' },
+  { id: 'all', label: `All Builds (${PROJECTS.length})` },
   { id: 'web', label: 'Web & Brand' },
   { id: 'saas', label: 'E-Com & SaaS' },
   { id: 'app', label: 'Mobile Apps' },
@@ -17,9 +20,13 @@ const TABS: { id: FilterTab; label: string }[] = [
 
 export function WorkSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
+  const [showAll, setShowAll] = useState(false);
 
   const filtered =
     activeTab === 'all' ? PROJECTS : PROJECTS.filter((project) => project.category === activeTab);
+  const hasMore = filtered.length > INITIAL_VISIBLE;
+  const visibleProjects = hasMore && !showAll ? filtered.slice(0, INITIAL_VISIBLE) : filtered;
+  const remainingCount = filtered.length - INITIAL_VISIBLE;
 
   return (
     <section id="work" className="border-b-[1.5px] border-border/30 py-14 sm:py-24 dark:border-orange-50/10">
@@ -65,6 +72,7 @@ export function WorkSection() {
                   onClick={() => {
                     playSoftClick(640);
                     setActiveTab(tab.id);
+                    setShowAll(false);
                   }}
                   className={cn(
                     'relative min-h-10 shrink-0 cursor-pointer px-2.5 py-2 text-center font-mono text-[10px] font-semibold tracking-wider whitespace-nowrap uppercase transition-colors sm:min-h-0 sm:px-3 sm:text-[11px]',
@@ -89,7 +97,7 @@ export function WorkSection() {
 
         {/* Framed Showcase Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.a
               key={project.id}
               href={project.url}
@@ -158,6 +166,34 @@ export function WorkSection() {
             </motion.a>
           ))}
         </div>
+
+        {hasMore && (
+          <div className="mt-10 flex flex-col items-center justify-center gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              aria-expanded={showAll}
+              onClick={() => {
+                playSoftClick(640);
+                setShowAll((prev) => !prev);
+              }}
+              iconRight={
+                showAll ? (
+                  <ChevronUp className="size-4 text-brand" />
+                ) : (
+                  <ChevronDown className="size-4 text-brand" />
+                )
+              }
+              className="min-h-11 w-full border-border/70 px-7 text-sm shadow-tactile-sm sm:w-auto dark:border-orange-50/20"
+            >
+              {showAll ? 'Show Less Work' : `View More Work (+${remainingCount})`}
+            </Button>
+            <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+              Showing {visibleProjects.length} of {filtered.length} builds
+            </span>
+          </div>
+        )}
       </div>
     </section>
   );
